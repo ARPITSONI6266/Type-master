@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Tester</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .wrapper { background: #fff; width: 100%; max-width: 650px; padding: 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .stats-box { display: flex; justify-content: space-between; margin-bottom: 25px; background: #f8f9fa; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; color: #495057; }
+        .stats-box span { color: #007bff; }
+        .text-panel { position: relative; font-size: 20px; line-height: 28px; letter-spacing: 0.5px; word-break: break-all; margin-bottom: 25px; padding: 15px; border: 1px solid #dee2e6; border-radius: 8px; min-height: 120px; }
+        .input-field { position: absolute; opacity: 0; z-index: -1; }
+        .char { border-bottom: 2px solid transparent; }
+        .char.correct { color: #28a745; background: #e8f5e9; }
+        .char.incorrect { color: #dc3545; background: #ffebee; }
+        .char.active { border-color: #007bff; animation: blink 1s infinite; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #0056b3; }
+        @keyframes blink { 50% { border-color: transparent; } }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="stats-box">
+            <div>Time Left: <span id="timer">60s</span></div>
+            <div>WPM: <span id="wpm">0</span></div>
+            <div>Accuracy: <span id="accuracy">100%</span></div>
+        </div>
+        
+        <input type="text" class="input-field" id="typingInput">
+        
+        <div class="text-panel" id="textDisplay" onclick="focusInput()"></div>
+
+        <button onclick="resetTest()">Try Again / Reset</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
